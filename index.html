@@ -2,44 +2,134 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
 
-    <title>Reading Quiz</title>
+    <meta
+        name="viewport"
+        content="width=device-width,
+                 initial-scale=1.0,
+                 viewport-fit=cover">
 
-    <link rel="stylesheet"
-          href="styles.css">
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes">
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="default">
+
+    <meta
+        name="theme-color"
+        content="#ffffff">
+
+    <title>Reading Game</title>
+
+    <link
+        rel="apple-touch-icon"
+        href="apple-touch-icon.png">
+
+    <link
+        rel="stylesheet"
+        href="styles.css">
+
 </head>
 
 <body>
 
-    <div id="sentence">
-        Loading...
-    </div>
+    <!-- =====================================
+         START SCREEN
+         ===================================== -->
 
-    <div id="imageGrid">
+    <div id="startScreen">
 
-        <div class="card">
-            <img class="choice" alt="choice1">
-        </div>
-
-        <div class="card">
-            <img class="choice" alt="choice2">
-        </div>
-
-        <div class="card">
-            <img class="choice" alt="choice3">
-        </div>
-
-        <div class="card">
-            <img class="choice" alt="choice4">
-        </div>
+        <button id="goButton">
+            🐶
+        </button>
 
     </div>
 
-    <div id="feedbackModal"
-         class="hidden">
+    <!-- =====================================
+         REWARD SCREEN
+         ===================================== -->
+
+    <div
+        id="rewardScreen"
+        class="hidden">
+
+        <div id="rewardStars">
+            ⭐ ⭐ ⭐ ⭐ ⭐
+        </div>
+
+        <div id="rewardRow">
+
+            <div class="celebration">
+                🤩
+            </div>
+
+            <button id="playAgainButton">
+                🐶
+            </button>
+
+            <div class="celebration">
+                🤩
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+         GAME SCREEN
+         ===================================== -->
+
+    <div
+        id="gameScreen"
+        class="hidden">
+
+        <div id="sentence">
+            Loading...
+        </div>
+
+        <div id="imageGrid">
+
+            <div class="card">
+                <img
+                    class="choice"
+                    alt="Choice 1">
+            </div>
+
+            <div class="card">
+                <img
+                    class="choice"
+                    alt="Choice 2">
+            </div>
+
+            <div class="card">
+                <img
+                    class="choice"
+                    alt="Choice 3">
+            </div>
+
+            <div class="card">
+                <img
+                    class="choice"
+                    alt="Choice 4">
+            </div>
+
+        </div>
+
+        <div id="stars"></div>
+
+    </div>
+
+    <!-- =====================================
+         FEEDBACK OVERLAY
+         ===================================== -->
+
+    <div
+        id="feedbackModal"
+        class="hidden">
 
         <div id="feedbackText"></div>
 

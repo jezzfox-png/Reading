@@ -14,11 +14,50 @@ const objects = [
     "hat"
 ];
 
+const TARGET_STARS = 5;
+
+let stars = 0;
 let correctFilename = "";
+
+/* Screens */
+
+const startScreen =
+    document.getElementById(
+        "startScreen"
+    );
+
+const rewardScreen =
+    document.getElementById(
+        "rewardScreen"
+    );
+
+const gameScreen =
+    document.getElementById(
+        "gameScreen"
+    );
+
+/* Buttons */
+
+const goButton =
+    document.getElementById(
+        "goButton"
+    );
+
+const playAgainButton =
+    document.getElementById(
+        "playAgainButton"
+    );
+
+/* UI */
 
 const sentence =
     document.getElementById(
         "sentence"
+    );
+
+const starsDisplay =
+    document.getElementById(
+        "stars"
     );
 
 const feedbackModal =
@@ -35,6 +74,8 @@ const images =
     document.querySelectorAll(
         ".choice"
     );
+
+/* Helpers */
 
 function randomItem(list)
 {
@@ -87,6 +128,35 @@ function randomObjectArticle()
         : "a";
 }
 
+/* Stars */
+
+function buildStarMarkup()
+{
+    let output = "";
+
+    for (
+        let i = 0;
+        i < TARGET_STARS;
+        i++
+    )
+    {
+        output +=
+            i < stars
+            ? '<span class="goldStar">⭐</span>'
+            : '<span class="greyStar">⭐</span>';
+    }
+
+    return output;
+}
+
+function renderStars()
+{
+    starsDisplay.innerHTML =
+        buildStarMarkup();
+}
+
+/* Assets */
+
 function buildFilename(
     animal,
     object,
@@ -96,20 +166,56 @@ function buildFilename(
     return `${animal}_in_${object}_${colour}.png`;
 }
 
+/* Sentence */
+
 function buildSentence(
     animal,
     object,
     colour
 )
 {
-    const animalArticle =
-        randomAnimalArticle();
-
-    const objectArticle =
-        randomObjectArticle();
-
-    return `${animalArticle} ${colour} ${animal} is in ${objectArticle} ${object}.`;
+    return `${randomAnimalArticle()} ${colour} ${animal} is in ${randomObjectArticle()} ${object}.`;
 }
+
+/* Flow */
+
+function startGame()
+{
+    stars = 0;
+
+    renderStars();
+
+    startScreen.classList.add(
+        "hidden"
+    );
+
+    rewardScreen.classList.add(
+        "hidden"
+    );
+
+    gameScreen.classList.remove(
+        "hidden"
+    );
+
+    generateQuestion();
+}
+
+function showRewardScreen()
+{
+    feedbackModal.classList.add(
+        "hidden"
+    );
+
+    gameScreen.classList.add(
+        "hidden"
+    );
+
+    rewardScreen.classList.remove(
+        "hidden"
+    );
+}
+
+/* Questions */
 
 function generateQuestion()
 {
@@ -117,19 +223,21 @@ function generateQuestion()
         "hidden"
     );
 
+    renderStars();
+
     const animal =
         randomItem(
             animals
         );
 
-    const object =
-        randomItem(
-            objects
-        );
-
     const colour =
         randomItem(
             colours
+        );
+
+    const object =
+        randomItem(
+            objects
         );
 
     correctFilename =
@@ -146,18 +254,18 @@ function generateQuestion()
             colour
         );
 
-    const choicesSet =
+    const choices =
         new Set();
 
-    choicesSet.add(
+    choices.add(
         correctFilename
     );
 
     while (
-        choicesSet.size < 4
+        choices.size < 4
     )
     {
-        choicesSet.add(
+        choices.add(
             buildFilename(
                 randomItem(
                     animals
@@ -172,11 +280,9 @@ function generateQuestion()
         );
     }
 
-    const choices =
+    const shuffled =
         shuffle(
-            [
-                ...choicesSet
-            ]
+            [...choices]
         );
 
     images.forEach(
@@ -186,16 +292,18 @@ function generateQuestion()
         ) =>
         {
             image.src =
-                `assets/${choices[index]}`;
+                `assets/${shuffled[index]}`;
 
             image.onclick =
                 () =>
                 checkAnswer(
-                    choices[index]
+                    shuffled[index]
                 );
         }
     );
 }
+
+/* Answer checking */
 
 function checkAnswer(
     selected
@@ -210,27 +318,39 @@ function checkAnswer(
         correctFilename
     )
     {
-        feedbackText.textContent =
-            "✨ Well Done! ✨";
+        stars++;
 
         feedbackText.className =
             "correct";
 
+        feedbackText.innerHTML =
+            buildStarMarkup();
+
         setTimeout(
             () =>
             {
-                generateQuestion();
+                if (
+                    stars >=
+                    TARGET_STARS
+                )
+                {
+                    showRewardScreen();
+                }
+                else
+                {
+                    generateQuestion();
+                }
             },
             2500
         );
     }
     else
     {
-        feedbackText.textContent =
-            "Try Again";
-
         feedbackText.className =
             "incorrect";
+
+        feedbackText.textContent =
+            "☹️";
 
         setTimeout(
             () =>
@@ -244,4 +364,14 @@ function checkAnswer(
     }
 }
 
-generateQuestion();
+/* Initialisation */
+
+goButton.addEventListener(
+    "click",
+    startGame
+);
+
+playAgainButton.addEventListener(
+    "click",
+    startGame
+);

@@ -4,6 +4,7 @@
 
 html,
 body {
+
     margin: 0;
     padding: 0;
 
@@ -12,10 +13,121 @@ body {
 
     overflow: hidden;
 
+    background: white;
+
     font-family: Arial, sans-serif;
 }
 
-body {
+.hidden {
+    display: none !important;
+}
+
+/* =====================================
+   START SCREEN
+   ===================================== */
+
+#startScreen {
+
+    height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+/* =====================================
+   REWARD SCREEN
+   ===================================== */
+
+#rewardScreen {
+
+    height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+#rewardStars {
+
+    font-size: 5rem;
+
+    line-height: 1;
+
+    text-align: center;
+}
+
+#rewardRow {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 50px;
+}
+
+.celebration {
+
+    font-size: 5rem;
+
+    line-height: 1;
+}
+
+/* =====================================
+   DOG BUTTONS
+   ===================================== */
+
+#goButton,
+#playAgainButton {
+
+    font-size: 6rem;
+
+    width: 160px;
+
+    height: 160px;
+
+    border: none;
+
+    background: white;
+
+    cursor: pointer;
+
+    animation:
+        dogSpin 4s
+        ease-in-out
+        infinite;
+}
+
+@keyframes dogSpin {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    70% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================
+   GAME SCREEN
+   ===================================== */
+
+#gameScreen {
 
     display: flex;
 
@@ -28,9 +140,17 @@ body {
 
 #sentence {
 
-    flex: 0 0 auto;
+    padding-top:
+        calc(
+            env(safe-area-inset-top)
+            + 12px
+        );
 
-    padding: 12px;
+    padding-left: 12px;
+
+    padding-right: 12px;
+
+    padding-bottom: 12px;
 
     text-align: center;
 
@@ -40,12 +160,12 @@ body {
         3rem
     );
 
-    font-weight: bold;
+    line-height: 1.3;
 
-    background: white;
+    font-weight: bold;
 }
 
-/* Grid takes remaining screen */
+/* Image Grid */
 
 #imageGrid {
 
@@ -55,16 +175,16 @@ body {
 
     display: grid;
 
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns:
+        1fr 1fr;
 
-    grid-template-rows: 1fr 1fr;
+    grid-template-rows:
+        1fr 1fr;
 
     gap: 8px;
 
     padding: 8px;
 }
-
-/* Important */
 
 .card {
 
@@ -78,12 +198,6 @@ body {
 
     background: white;
 }
-
-/*
-  Absolutely position image
-  inside the card.
-  Card controls size.
-*/
 
 .choice {
 
@@ -106,11 +220,32 @@ body {
     cursor: pointer;
 }
 
-/* Feedback */
+/* Progress Stars (bottom of screen) */
 
-.hidden {
-    display: none !important;
+#stars {
+
+    flex-shrink: 0;
+
+    text-align: center;
+
+    font-size: 2.8rem;
+
+    padding: 8px 0 12px 0;
 }
+
+.goldStar {
+
+    opacity: 1;
+}
+
+.greyStar {
+
+    opacity: 0.25;
+}
+
+/* =====================================
+   FEEDBACK
+   ===================================== */
 
 #feedbackModal {
 
@@ -123,7 +258,7 @@ body {
             0,
             0,
             0,
-            0.75
+            0.6
         );
 
     display: flex;
@@ -137,29 +272,14 @@ body {
 
 .correct {
 
-    color: gold;
+    font-size: 5rem;
 
-    font-size: clamp(
-        4rem,
-        8vw,
-        8rem
-    );
-
-    font-weight: bold;
-
-    text-shadow:
-        0 0 20px white;
+    text-align: center;
 }
 
 .incorrect {
 
-    color: white;
+    font-size: 8rem;
 
-    font-size: clamp(
-        4rem,
-        8vw,
-        8rem
-    );
-
-    font-weight: bold;
+    text-align: center;
 }
