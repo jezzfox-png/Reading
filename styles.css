@@ -18,6 +18,11 @@ body {
     font-family: Arial, sans-serif;
 }
 
+body {
+
+    height: 100dvh;
+}
+
 .hidden {
     display: none !important;
 }
@@ -28,7 +33,7 @@ body {
 
 #startScreen {
 
-    height: 100vh;
+    height: 100dvh;
 
     display: flex;
 
@@ -43,7 +48,7 @@ body {
 
 #rewardScreen {
 
-    height: 100vh;
+    height: 100dvh;
 
     display: flex;
 
@@ -133,17 +138,19 @@ body {
 
     flex-direction: column;
 
-    height: 100vh;
+    height: 100dvh;
 }
 
 /* Sentence */
 
 #sentence {
 
+    flex-shrink: 0;
+
     padding-top:
         calc(
             env(safe-area-inset-top)
-            + 12px
+            + 20px
         );
 
     padding-left: 12px;
@@ -160,12 +167,14 @@ body {
         3rem
     );
 
-    line-height: 1.3;
+    line-height: 1.4;
 
     font-weight: bold;
 }
 
-/* Image Grid */
+/* =====================================
+   IMAGE GRID
+   ===================================== */
 
 #imageGrid {
 
@@ -220,7 +229,9 @@ body {
     cursor: pointer;
 }
 
-/* Progress Stars (bottom of screen) */
+/* =====================================
+   PROGRESS STARS
+   ===================================== */
 
 #stars {
 
@@ -230,7 +241,15 @@ body {
 
     font-size: 2.8rem;
 
-    padding: 8px 0 12px 0;
+    line-height: 1;
+
+    padding-top: 8px;
+
+    padding-bottom:
+        calc(
+            env(safe-area-inset-bottom)
+            + 10px
+        );
 }
 
 .goldStar {
@@ -244,7 +263,7 @@ body {
 }
 
 /* =====================================
-   FEEDBACK
+   FEEDBACK OVERLAY
    ===================================== */
 
 #feedbackModal {
