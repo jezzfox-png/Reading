@@ -155,7 +155,32 @@ body {
    SENTENCE
    ===================================== */
 
+#sentence {
 
+    padding: 10px 12px 6px 12px;
+
+    text-align: center;
+
+    color: blue;
+
+    font-size: 1.75rem;
+
+    line-height: 1.35;
+
+    font-weight: 700;
+
+    position: relative;
+
+    top: 2px;
+
+    -webkit-font-smoothing: antialiased;
+
+    text-rendering: geometricPrecision;
+
+    transform: translateZ(0);
+
+    backface-visibility: hidden;
+}
 
 /* =====================================
    IMAGE GRID
