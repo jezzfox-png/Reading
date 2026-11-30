@@ -157,7 +157,7 @@ body {
 
 #sentence {
 
-    padding: 8px 12px;
+    padding: 10px 12px 6px 12px;
 
     text-align: center;
 
@@ -165,11 +165,19 @@ body {
 
     line-height: 1.35;
 
-    font-weight: bold;
+    font-weight: 700;
+
+    position: relative;
+
+    top: 2px;
 
     -webkit-font-smoothing: antialiased;
 
-    text-rendering: optimizeLegibility;
+    text-rendering: geometricPrecision;
+
+    transform: translateZ(0);
+
+    backface-visibility: hidden;
 }
 
 /* =====================================
@@ -177,6 +185,8 @@ body {
    ===================================== */
 
 #imageGrid {
+
+    min-height: 0;
 
     display: grid;
 
@@ -189,8 +199,6 @@ body {
     gap: 4px;
 
     padding: 4px;
-
-    min-height: 0;
 }
 
 .card {
@@ -242,6 +250,8 @@ body {
     gap: 4px;
 
     font-size: 1.9rem;
+
+    line-height: 1;
 }
 
 .goldStar {
@@ -255,7 +265,7 @@ body {
 }
 
 /* =====================================
-   FEEDBACK
+   FEEDBACK OVERLAY
    ===================================== */
 
 #feedbackModal {
