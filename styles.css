@@ -161,7 +161,7 @@ body {
 
     text-align: center;
 
-    color: blue;
+    color: black;
 
     font-size: 1.75rem;
 
@@ -173,9 +173,6 @@ body {
 
     top: 2px;
 
-    -webkit-font-smoothing: antialiased;
-
-    text-rendering: geometricPrecision;
 
     transform: translateZ(0);
 
