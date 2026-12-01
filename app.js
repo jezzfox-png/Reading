@@ -14,6 +14,11 @@ const objects = [
     "hat"
 ];
 
+const prepositions = [
+    "in",
+    "on"
+];
+
 const TARGET_STARS = 5;
 
 let stars = 0;
@@ -160,10 +165,11 @@ function renderStars()
 function buildFilename(
     animal,
     object,
-    colour
+    colour,
+    preposition
 )
 {
-    return `${animal}_in_${object}_${colour}.png`;
+    return `${animal}_${preposition}_${object}_${colour}.png`;
 }
 
 /* Sentence */
@@ -171,10 +177,11 @@ function buildFilename(
 function buildSentence(
     animal,
     object,
-    colour
+    colour,
+    preposition
 )
 {
-    return `${randomAnimalArticle()} ${colour} ${animal} is in ${randomObjectArticle()} ${object}.`;
+    return `${randomAnimalArticle()} ${colour} ${animal} is ${preposition} ${randomObjectArticle()} ${object}.`;
 }
 
 /* Game flow */
@@ -240,18 +247,25 @@ function generateQuestion()
             colours
         );
 
+    const preposition =
+        randomItem(
+            prepositions
+        );
+
     correctFilename =
         buildFilename(
             animal,
             object,
-            colour
+            colour,
+            preposition
         );
 
     sentence.textContent =
         buildSentence(
             animal,
             object,
-            colour
+            colour,
+            preposition
         );
 
     const choices =
@@ -275,6 +289,9 @@ function generateQuestion()
                 ),
                 randomItem(
                     colours
+                ),
+                randomItem(
+                    prepositions
                 )
             )
         );
