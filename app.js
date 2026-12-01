@@ -155,7 +155,7 @@ function renderStars()
         buildStarMarkup();
 }
 
-/* Assets */
+/* Files */
 
 function buildFilename(
     animal,
@@ -230,14 +230,14 @@ function generateQuestion()
             animals
         );
 
-    const colour =
-        randomItem(
-            colours
-        );
-
     const object =
         randomItem(
             objects
+        );
+
+    const colour =
+        randomItem(
+            colours
         );
 
     correctFilename =
@@ -330,8 +330,7 @@ function checkAnswer(
             () =>
             {
                 if (
-                    stars >=
-                    TARGET_STARS
+                    stars >= TARGET_STARS
                 )
                 {
                     showRewardScreen();
@@ -350,7 +349,7 @@ function checkAnswer(
             "incorrect";
 
         feedbackText.textContent =
-            "☹️";
+            "😵‍💫";
 
         setTimeout(
             () =>
@@ -364,7 +363,7 @@ function checkAnswer(
     }
 }
 
-/* Initialisation */
+/* Events */
 
 goButton.addEventListener(
     "click",

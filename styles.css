@@ -36,9 +36,29 @@ body {
 
     display: flex;
 
+    flex-direction: column;
+
     justify-content: center;
 
     align-items: center;
+
+    gap: 8px;
+}
+
+#startFinger {
+
+    font-size: 3.5rem;
+
+    line-height: 1;
+
+    position: relative;
+
+    z-index: 2;
+
+    animation:
+        fingerTap 4s
+        ease-in-out
+        infinite;
 }
 
 /* =====================================
@@ -106,9 +126,19 @@ body {
 
     border: none;
 
-    background: white;
+    background: transparent;
+
+    padding: 0;
 
     cursor: pointer;
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    position: relative;
+
+    z-index: 1;
 
     animation:
         dogSpin 4s
@@ -116,14 +146,39 @@ body {
         infinite;
 }
 
+/* =====================================
+   START/REWARD SCREEN ANIMATIONS
+   ===================================== */
+
+@keyframes fingerTap {
+
+    0%,
+    25% {
+        transform: translateY(0);
+    }
+
+    37.5% {
+        transform: translateY(18px);
+    }
+
+    50% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
 @keyframes dogSpin {
 
-    0% {
+    0%,
+    25% {
         transform: rotate(0deg);
     }
 
-    70% {
-        transform: rotate(0deg);
+    50% {
+        transform: rotate(360deg);
     }
 
     100% {
@@ -161,11 +216,11 @@ body {
 
     text-align: center;
 
-    font-size: 1.75rem;
+    font-size: 1.8rem;
 
     line-height: 1.35;
 
-    font-weight: 600;
+    font-weight: 700;
 
     position: relative;
 
@@ -300,7 +355,9 @@ body {
 
 .incorrect {
 
-    font-size: 6rem;
+    font-size: min(20rem, 60vw);
+
+    line-height: 1;
 
     text-align: center;
 }
