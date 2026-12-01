@@ -155,7 +155,7 @@ function renderStars()
         buildStarMarkup();
 }
 
-/* Files */
+/* Asset filenames */
 
 function buildFilename(
     animal,
@@ -177,7 +177,7 @@ function buildSentence(
     return `${randomAnimalArticle()} ${colour} ${animal} is in ${randomObjectArticle()} ${object}.`;
 }
 
-/* Flow */
+/* Game flow */
 
 function startGame()
 {
@@ -215,7 +215,7 @@ function showRewardScreen()
     );
 }
 
-/* Questions */
+/* Generate question */
 
 function generateQuestion()
 {
@@ -303,7 +303,7 @@ function generateQuestion()
     );
 }
 
-/* Answer checking */
+/* Check answers */
 
 function checkAnswer(
     selected
@@ -349,7 +349,7 @@ function checkAnswer(
             "incorrect";
 
         feedbackText.textContent =
-            "😵‍💫";
+            "🤪";
 
         setTimeout(
             () =>
@@ -363,7 +363,7 @@ function checkAnswer(
     }
 }
 
-/* Events */
+/* Button events */
 
 goButton.addEventListener(
     "click",
