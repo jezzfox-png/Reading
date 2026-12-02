@@ -1,6 +1,7 @@
 const animals = [
     "dog",
-    "cat"
+    "cat",
+    "frog"
 ];
 
 const colours = [
@@ -465,32 +466,37 @@ function bronzeChoices(
                 c !== colour
         );
 
-    return shuffle(
-        [
-            correct,
-
-            buildFilename(
-                wrongAnimal,
-                wrongObject,
-                wrongColours[0],
-                wrongPosition
-            ),
-
-            buildFilename(
-                wrongAnimal,
-                wrongObject,
-                wrongColours[1],
-                wrongPosition
-            ),
-
-            buildFilename(
-                wrongAnimal,
-                wrongObject,
-                wrongColours[0],
-                wrongPosition
-            )
-        ]
+        const otherAnimals =
+    animals.filter(
+        a => a !== animal
     );
+
+return shuffle(
+    [
+        correct,
+
+        buildFilename(
+            otherAnimals[0],
+            wrongObject,
+            wrongColours[0],
+            wrongPosition
+        ),
+
+        buildFilename(
+            otherAnimals[1],
+            wrongObject,
+            wrongColours[1],
+            wrongPosition
+        ),
+
+        buildFilename(
+            otherAnimals[0],
+            wrongObject,
+            wrongColours[1],
+            wrongPosition
+        )
+    ]
+);
 }
 
 function silverChoices(
