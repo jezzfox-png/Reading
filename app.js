@@ -21,8 +21,20 @@ const prepositions = [
 
 const TARGET_STARS = 5;
 
+const BRONZE = 1;
+const SILVER = 2;
+const GOLD = 3;
+
+let round = BRONZE;
+
 let stars = 0;
+
+let questionIndex = 0;
+
+let roundQuestions = [];
+
 let correctFilename = "";
+
 
 /* Screens */
 
@@ -48,9 +60,9 @@ const goButton =
         "goButton"
     );
 
-const playAgainButton =
+const rewardDog =
     document.getElementById(
-        "playAgainButton"
+        "rewardDog"
     );
 
 /* UI */
@@ -73,6 +85,11 @@ const feedbackModal =
 const feedbackText =
     document.getElementById(
         "feedbackText"
+    );
+
+const rewardMedal =
+    document.getElementById(
+        "rewardMedal"
     );
 
 const images =
@@ -117,6 +134,168 @@ function shuffle(array)
     }
 
     return array;
+}
+
+function buildBalancedPool(
+    values,
+    count
+)
+{
+    const pool = [];
+
+    while (
+        pool.length < count
+    )
+    {
+        const cycle =
+            shuffle(
+                [...values]
+            );
+
+        pool.push(
+            ...cycle
+        );
+    }
+
+    return pool.slice(
+        0,
+        count
+    );
+}
+
+function buildRound()
+{
+    const animalPool =
+        buildBalancedPool(
+            animals,
+            TARGET_STARS
+        );
+
+    const colourPool =
+        buildBalancedPool(
+            colours,
+            TARGET_STARS
+        );
+
+    const objectPool =
+        buildBalancedPool(
+            objects,
+            TARGET_STARS
+        );
+
+    const prepositionPool =
+        buildBalancedPool(
+            prepositions,
+            TARGET_STARS
+        );
+
+    roundQuestions = [];
+
+    if (
+        round === BRONZE
+    )
+    {
+        for (
+            let i = 0;
+            i < TARGET_STARS;
+            i++
+        )
+        {
+            roundQuestions.push(
+                {
+                    animal:
+                        animalPool[i],
+
+                    colour:
+                        colourPool[i],
+
+                    object:
+                        objectPool[i],
+
+                    preposition:
+                        prepositionPool[i]
+                }
+            );
+        }
+    }
+
+    else if (
+        round === SILVER
+    )
+    {
+        const fixedVariables =
+            shuffle(
+                [
+                    "animal",
+                    "colour",
+                    "object",
+                    "preposition"
+                ]
+            );
+
+        fixedVariables.push(
+            randomItem(
+                [
+                    "animal",
+                    "colour",
+                    "object",
+                    "preposition"
+                ]
+            )
+        );
+
+        for (
+            let i = 0;
+            i < TARGET_STARS;
+            i++
+        )
+        {
+            roundQuestions.push(
+                {
+                    animal:
+                        animalPool[i],
+
+                    colour:
+                        colourPool[i],
+
+                    object:
+                        objectPool[i],
+
+                    preposition:
+                        prepositionPool[i],
+
+                    fixed:
+                        fixedVariables[i]
+                }
+            );
+        }
+    }
+
+    else
+    {
+        for (
+            let i = 0;
+            i < TARGET_STARS;
+            i++
+        )
+        {
+            roundQuestions.push(
+                {
+                    animal:
+                        animalPool[i],
+
+                    colour:
+                        colourPool[i],
+
+                    object:
+                        objectPool[i],
+
+                    preposition:
+                        prepositionPool[i]
+                }
+            );
+        }
+    }
 }
 
 function randomAnimalArticle()
@@ -188,7 +367,13 @@ function buildSentence(
 
 function startGame()
 {
+    round = BRONZE;
+
     stars = 0;
+
+    questionIndex = 0;
+
+    buildRound();
 
     renderStars();
 
@@ -220,9 +405,211 @@ function showRewardScreen()
     rewardScreen.classList.remove(
         "hidden"
     );
+
+    if (round === BRONZE)
+    {
+        rewardMedal.textContent =
+            "🥉";
+    }
+    else if (
+        round === SILVER
+    )
+    {
+        rewardMedal.textContent =
+            "🥈";
+    }
+    else
+    {
+        rewardMedal.textContent =
+            "🥇";
+    }
 }
 
+
+function bronzeChoices(
+    animal,
+    colour,
+    object,
+    preposition
+)
+{
+    const correct =
+        buildFilename(
+            animal,
+            object,
+            colour,
+            preposition
+        );
+
+    const wrongAnimal =
+        animals.find(
+            a =>
+                a !== animal
+        );
+
+    const wrongObject =
+        objects.find(
+            o =>
+                o !== object
+        );
+
+    const wrongPosition =
+        prepositions.find(
+            p =>
+                p !== preposition
+        );
+
+    const wrongColours =
+        colours.filter(
+            c =>
+                c !== colour
+        );
+
+    return shuffle(
+        [
+            correct,
+
+            buildFilename(
+                wrongAnimal,
+                wrongObject,
+                wrongColours[0],
+                wrongPosition
+            ),
+
+            buildFilename(
+                wrongAnimal,
+                wrongObject,
+                wrongColours[1],
+                wrongPosition
+            ),
+
+            buildFilename(
+                wrongAnimal,
+                wrongObject,
+                wrongColours[0],
+                wrongPosition
+            )
+        ]
+    );
+}
+
+function silverChoices(
+    question
+)
+{
+    const {
+        animal,
+        colour,
+        object,
+        preposition,
+        fixed
+    } = question;
+
+    const correct =
+        buildFilename(
+            animal,
+            object,
+            colour,
+            preposition
+        );
+
+    let choices =
+        [correct];
+
+    while (
+        choices.length < 4
+    )
+    {
+        const candidate =
+            {
+                animal:
+                    randomItem(
+                        animals
+                    ),
+
+                colour:
+                    randomItem(
+                        colours
+                    ),
+
+                object:
+                    randomItem(
+                        objects
+                    ),
+
+                preposition:
+                    randomItem(
+                        prepositions
+                    )
+            };
+
+        candidate[
+            fixed
+        ] =
+            question[
+                fixed
+            ];
+
+        const filename =
+            buildFilename(
+                candidate.animal,
+                candidate.object,
+                candidate.colour,
+                candidate.preposition
+            );
+
+        if (
+            !choices.includes(
+                filename
+            )
+        )
+        {
+            choices.push(
+                filename
+            );
+        }
+    }
+
+    return shuffle(
+        choices
+    );
+}
+
+function goldChoices(
+    animal,
+    colour
+)
+{
+    const choices =
+        [];
+
+    for (
+        const position of prepositions
+    )
+    {
+        for (
+            const object of objects
+        )
+        {
+            choices.push(
+                buildFilename(
+                    animal,
+                    object,
+                    colour,
+                    position
+                )
+            );
+        }
+    }
+
+    return shuffle(
+        choices
+    );
+}
+
+
 /* Generate question */
+
 
 function generateQuestion()
 {
@@ -232,25 +619,17 @@ function generateQuestion()
 
     renderStars();
 
-    const animal =
-        randomItem(
-            animals
-        );
+    const question =
+        roundQuestions[
+            questionIndex
+        ];
 
-    const object =
-        randomItem(
-            objects
-        );
-
-    const colour =
-        randomItem(
-            colours
-        );
-
-    const preposition =
-        randomItem(
-            prepositions
-        );
+    const {
+        animal,
+        colour,
+        object,
+        preposition
+    } = question;
 
     correctFilename =
         buildFilename(
@@ -268,39 +647,39 @@ function generateQuestion()
             preposition
         );
 
-    const choices =
-        new Set();
+    let choices;
 
-    choices.add(
-        correctFilename
-    );
-
-    while (
-        choices.size < 4
+    if (
+        round === BRONZE
     )
     {
-        choices.add(
-            buildFilename(
-                randomItem(
-                    animals
-                ),
-                randomItem(
-                    objects
-                ),
-                randomItem(
-                    colours
-                ),
-                randomItem(
-                    prepositions
-                )
-            )
-        );
+        choices =
+            bronzeChoices(
+                animal,
+                colour,
+                object,
+                preposition
+            );
     }
 
-    const shuffled =
-        shuffle(
-            [...choices]
-        );
+    else if (
+        round === SILVER
+    )
+    {
+        choices =
+            silverChoices(
+                question
+            );
+    }
+
+    else
+    {
+        choices =
+            goldChoices(
+                animal,
+                colour
+            );
+    }
 
     images.forEach(
         (
@@ -309,12 +688,12 @@ function generateQuestion()
         ) =>
         {
             image.src =
-                `assets/${shuffled[index]}`;
+                `assets/${choices[index]}`;
 
             image.onclick =
                 () =>
                 checkAnswer(
-                    shuffled[index]
+                    choices[index]
                 );
         }
     );
@@ -346,16 +725,18 @@ function checkAnswer(
         setTimeout(
             () =>
             {
-                if (
-                    stars >= TARGET_STARS
-                )
-                {
-                    showRewardScreen();
-                }
-                else
-                {
-                    generateQuestion();
-                }
+                questionIndex++;
+
+if (
+    stars >= TARGET_STARS
+)
+{
+    showRewardScreen();
+}
+else
+{
+    generateQuestion();
+}
             },
             2500
         );
@@ -387,7 +768,50 @@ goButton.addEventListener(
     startGame
 );
 
-playAgainButton.addEventListener(
+function advanceAfterReward()
+{
+    rewardScreen.classList.add(
+        "hidden"
+    );
+
+    if (
+        round < GOLD
+    )
+    {
+        round++;
+
+        stars = 0;
+
+        questionIndex = 0;
+
+        buildRound();
+
+        gameScreen.classList.remove(
+            "hidden"
+        );
+
+        generateQuestion();
+    }
+    else
+    {
+        round = BRONZE;
+
+        stars = 0;
+
+        questionIndex = 0;
+
+        startScreen.classList.remove(
+            "hidden"
+        );
+    }
+}
+
+rewardDog.addEventListener(
     "click",
-    startGame
+    advanceAfterReward
+);
+
+rewardMedal.addEventListener(
+    "click",
+    advanceAfterReward
 );

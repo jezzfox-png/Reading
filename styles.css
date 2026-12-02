@@ -47,7 +47,7 @@ body {
 
 #startFinger {
 
-    font-size: 3.5rem;
+    font-size: 5.5rem;
 
     line-height: 1;
 
@@ -77,38 +77,58 @@ body {
 
     align-items: center;
 
-    gap: 20px;
+    gap: 0;
 
     padding: 20px;
 }
 
-#rewardStars {
+#rewardDog {
 
-    font-size: 3rem;
+    font-size: 8rem;
+
+    width: 220px;
+
+    height: 220px;
+
+    border: none;
+
+    background: transparent;
+
+    padding: 0;
+
+    cursor: pointer;
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    position: relative;
+
+    z-index: 1;
+
+    animation:
+        dogSpin 4s
+        ease-in-out
+        infinite;
 
     line-height: 1;
-
-    white-space: nowrap;
-
-    text-align: center;
 }
 
-#rewardRow {
+#rewardMedal {
 
-    display: flex;
+    font-size: 9rem;
 
-    justify-content: center;
+    line-height: 0.7;
 
-    align-items: center;
+    margin-top: -45px;
 
-    gap: 24px;
-}
+    position: relative;
 
-.celebration {
+    z-index: 0;
 
-    font-size: 4rem;
+    pointer-events: auto;
 
-    line-height: 1;
+    cursor: pointer;
 }
 
 /* =====================================
@@ -116,13 +136,13 @@ body {
    ===================================== */
 
 #goButton,
-#playAgainButton {
+#rewardDog {
 
-    font-size: 4.5rem;
+    font-size: 8rem;
 
-    width: 140px;
+    width: 220px;
 
-    height: 140px;
+    height: 220px;
 
     border: none;
 
@@ -147,7 +167,7 @@ body {
 }
 
 /* =====================================
-   START/REWARD SCREEN ANIMATIONS
+   ANIMATIONS
    ===================================== */
 
 @keyframes fingerTap {
@@ -355,7 +375,10 @@ body {
 
 .incorrect {
 
-    font-size: min(20rem, 60vw);
+    font-size: min(
+        20rem,
+        60vw
+    );
 
     line-height: 1;
 
