@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1000 1000">
+
+<style>
+
+:root {
+    --outline: #222;
+}
+
+.colour-main {
+    fill: var(--colour-main);
+    stroke: var(--outline);
+    stroke-width: 8;
+}
+
+.colour-light {
+    fill: var(--colour-light);
+    stroke: var(--outline);
+    stroke-width: 8;
+}
+
+.white {
+    fill: white;
+    stroke: var(--outline);
+    stroke-width: 6;
+}
+
+.black {
+    fill: #222;
+}
+
+.pink {
+    fill: #ff9eb5;
+}
+
+.gold {
+    fill: #f4cf4c;
+    stroke: var(--outline);
+    stroke-width: 4;
+}
+
+.anchor {
+    opacity:.0;
+}
+
+</style>
+
+<!-- Tail -->
+
+<path
+    class="colour-light"
+    d="
+    M700 620
+    C820 420 840 220 740 80
+    C730 190 700 330 640 500
+    Z"/>
+
+<!-- Rear Legs (behind body) -->
+
+<rect
+    class="colour-main"
+    x="315"
+    y="700"
+    width="60"
+    height="170"
+    rx="24"/>
+
+<rect
+    class="colour-main"
+    x="625"
+    y="700"
+    width="60"
+    height="170"
+    rx="24"/>
+
+<!-- Body -->
+
+<ellipse
+    class="colour-main"
+    cx="500"
+    cy="610"
+    rx="230"
+    ry="220"/>
+
+<!-- Chest -->
+
+<path
+    class="white"
+    d="
+    M435 420
+
+    C370 560 385 760 465 860
+
+    C490 875 510 875 535 860
+
+    C615 760 630 560 565 420
+
+    Z"/>
+
+<!-- Head -->
+
+<ellipse
+    class="colour-main"
+    cx="500"
+    cy="320"
+    rx="210"
+    ry="180"/>
+
+<!-- Left floppy ear -->
+
+<path
+    class="colour-light"
+    d="
+    M360 250
+
+    C260 250 220 370 320 430
+
+    C355 380 365 310 360 250
+
+    Z"/>
+
+<!-- Right floppy ear -->
+
+<path
+    class="colour-light"
+    d="
+    M640 250
+
+    C740 250 780 370 680 430
+
+    C645 380 635 310 640 250
+
+    Z"/>
+
+<!-- Muzzle -->
+
+<ellipse
+    class="white"
+    cx="500"
+    cy="420"
+    rx="135"
+    ry="90"/>
+
+<!-- Eyes -->
+
+<ellipse
+    class="white"
+    cx="430"
+    cy="305"
+    rx="40"
+    ry="50"/>
+
+<ellipse
+    class="white"
+    cx="570"
+    cy="305"
+    rx="40"
+    ry="50"/>
+
+<circle
+    class="black"
+    cx="438"
+    cy="315"
+    r="16"/>
+
+<circle
+    class="black"
+    cx="578"
+    cy="315"
+    r="16"/>
+
+<circle
+    fill="white"
+    cx="445"
+    cy="307"
+    r="5"/>
+
+<circle
+    fill="white"
+    cx="585"
+    cy="307"
+    r="5"/>
+
+<!-- Nose -->
+
+<ellipse
+    class="black"
+    cx="500"
+    cy="405"
+    rx="24"
+    ry="18"/>
+
+<!-- Mouth -->
+
+<path
+    d="
+    M430 455
+    Q500 510 570 455"
+    stroke="#222"
+    stroke-width="10"
+    fill="none"
+    stroke-linecap="round"/>
+
+<!-- Tongue -->
+
+<path
+    class="pink"
+    d="
+    M470 465
+    Q500 520 530 465
+    Z"/>
+
+<!-- Collar -->
+
+<rect
+    class="colour-light"
+    x="405"
+    y="500"
+    width="190"
+    height="28"
+    rx="14"/>
+
+<!-- Tag -->
+
+<circle
+    class="gold"
+    cx="500"
+    cy="565"
+    r="30"/>
+
+<!-- Front Legs -->
+
+<rect
+    class="colour-main"
+    x="405"
+    y="730"
+    width="65"
+    height="140"
+    rx="24"/>
+
+<rect
+    class="colour-main"
+    x="530"
+    y="730"
+    width="65"
+    height="140"
+    rx="24"/>
+
+<!-- Front Paws -->
+
+<ellipse
+    class="white"
+    cx="437"
+    cy="885"
+    rx="32"
+    ry="18"/>
+
+<ellipse
+    class="white"
+    cx="562"
+    cy="885"
+    rx="32"
+    ry="18"/>
+
+<!-- Rear Paws -->
+
+<ellipse
+    class="white"
+    cx="345"
+    cy="885"
+    rx="26"
+    ry="16"/>
+
+<ellipse
+    class="white"
+    cx="655"
+    cy="885"
+    rx="26"
+    ry="16"/>
+
+
+    <rect
+    id="subject-bounds"
+    x="250"
+    y="80"
+    width="500"
+    height="805"
+    fill="none"
+    stroke="none" />
+
+<!-- Anchor markers -->
+
+<circle
+    id="anchor-feet"
+    class="anchor"
+    cx="500"
+    cy="900"
+    r="12"/>
+
+<circle
+    id="anchor-centre"
+    class="anchor"
+    cx="500"
+    cy="610"
+    r="10"/>
+
+<circle
+    id="anchor-head"
+    class="anchor"
+    cx="500"
+    cy="220"
+    r="10"/>
+
+</svg>

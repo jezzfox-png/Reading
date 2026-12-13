@@ -1,0 +1,391 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+
+    margin: 0;
+    padding: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: white;
+
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100dvh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =====================================
+   START SCREEN
+   ===================================== */
+
+#startScreen {
+
+    height: 100dvh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+#startFinger {
+
+    font-size: 5.5rem;
+
+    line-height: 1;
+
+    position: relative;
+
+    z-index: 2;
+
+    animation:
+        fingerTap 4s
+        ease-in-out
+        infinite;
+}
+
+/* =====================================
+   REWARD SCREEN
+   ===================================== */
+
+#rewardScreen {
+
+    height: 100dvh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 0;
+
+    padding: 20px;
+}
+
+#rewardDog {
+
+    font-size: 8rem;
+
+    width: 220px;
+
+    height: 220px;
+
+    border: none;
+
+    background: transparent;
+
+    padding: 0;
+
+    cursor: pointer;
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    position: relative;
+
+    z-index: 1;
+
+    animation:
+        dogSpin 4s
+        ease-in-out
+        infinite;
+
+    line-height: 1;
+}
+
+#rewardMedal {
+
+    font-size: 9rem;
+
+    line-height: 0.7;
+
+    margin-top: -45px;
+
+    position: relative;
+
+    z-index: 0;
+
+    cursor: pointer;
+}
+
+/* =====================================
+   DOG BUTTONS
+   ===================================== */
+
+#goButton,
+#rewardDog {
+
+    font-size: 8rem;
+
+    width: 220px;
+
+    height: 220px;
+
+    border: none;
+
+    background: transparent;
+
+    padding: 0;
+
+    cursor: pointer;
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    position: relative;
+
+    z-index: 1;
+
+    animation:
+        dogSpin 4s
+        ease-in-out
+        infinite;
+}
+
+/* =====================================
+   ANIMATIONS
+   ===================================== */
+
+@keyframes fingerTap {
+
+    0%,
+    25% {
+        transform: translateY(0);
+    }
+
+    37.5% {
+        transform: translateY(18px);
+    }
+
+    50% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes dogSpin {
+
+    0%,
+    25% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(360deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================
+   GAME SCREEN
+   ===================================== */
+
+#gameScreen {
+
+    height: 100dvh;
+
+    display: grid;
+
+    grid-template-rows:
+        auto
+        1fr
+        48px;
+
+    padding-top: 6px;
+
+    padding-bottom: 6px;
+}
+
+/* =====================================
+   SENTENCE
+   ===================================== */
+
+#sentence {
+
+    padding: 10px 12px 6px 12px;
+
+    text-align: center;
+
+    font-size: 1.8rem;
+
+    line-height: 1.35;
+
+    font-weight: 700;
+
+    position: relative;
+
+    top: 2px;
+
+    -webkit-font-smoothing: antialiased;
+
+    text-rendering: geometricPrecision;
+}
+
+/* =====================================
+   SCENE GRID
+   ===================================== */
+
+#choices {
+
+    min-height: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    grid-template-rows:
+        1fr 1fr;
+
+    gap: 4px;
+
+    padding: 4px;
+}
+
+.choice {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border: 2px solid #dddddd;
+
+    border-radius: 12px;
+
+    background: white;
+
+    cursor: pointer;
+
+    padding: 0;
+
+    appearance: none;
+
+    min-height: 0;
+}
+
+.choice:hover {
+
+    border-color: #2196f3;
+}
+
+.choice.correct {
+
+    border-color: #00a000;
+}
+
+.choice.wrong {
+
+    border-color: #d00000;
+}
+
+.choice svg {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+}
+
+/* =====================================
+   PROGRESS STARS
+   ===================================== */
+
+#stars {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 4px;
+
+    font-size: 1.9rem;
+
+    line-height: 1;
+}
+
+.goldStar {
+
+    opacity: 1;
+}
+
+.greyStar {
+
+    opacity: 0.15;
+}
+
+/* =====================================
+   FEEDBACK OVERLAY
+   ===================================== */
+
+#feedbackModal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(
+            0,
+            0,
+            0,
+            0.6
+        );
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.correct {
+
+    font-size: 3rem;
+
+    text-align: center;
+}
+
+.incorrect {
+
+    font-size: min(
+        20rem,
+        60vw
+    );
+
+    line-height: 1;
+
+    text-align: center;
+}

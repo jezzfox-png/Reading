@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1000 1000">
+
+<style>
+
+:root {
+ --box-top: #deb887;
+ --box-left: #c89a6a;
+ --box-right: #b78555;
+ --outline: #222;
+}
+
+.top {
+ fill: var(--box-top);
+ stroke: var(--outline);
+ stroke-width: 8;
+}
+
+.left {
+ fill: var(--box-left);
+ stroke: var(--outline);
+ stroke-width: 8;
+}
+
+.right {
+ fill: var(--box-right);
+ stroke: var(--outline);
+ stroke-width: 8;
+}
+
+</style>
+
+<!-- =====================================
+     CLOSED
+===================================== -->
+
+<g id="closed">
+
+ <polygon
+  class="top"
+  points="
+  500,250
+  760,380
+  500,510
+  240,380"/>
+
+ <polygon
+  class="left"
+  points="
+  240,380
+  500,510
+  500,760
+  240,630"/>
+
+ <polygon
+  class="right"
+  points="
+  760,380
+  500,510
+  500,760
+  760,630"/>
+
+</g>
+
+<!-- =====================================
+     OPEN BACK
+===================================== -->
+
+<g id="open-back">
+
+ <!-- floor -->
+
+ <polygon
+  class="top"
+  points="
+  500,510
+  760,380
+  500,250
+  240,380"/>
+
+ <!-- back left wall -->
+
+ <polygon
+  class="left"
+  points="
+  240,380
+  500,250
+  500,510
+  240,630"/>
+
+ <!-- back right wall -->
+
+ <polygon
+  class="right"
+  points="
+  760,380
+  500,250
+  500,510
+  760,630"/>
+
+</g>
+
+<!-- =====================================
+     OPEN FRONT
+===================================== -->
+
+<g id="open-front">
+
+ <!-- front left wall -->
+
+ <polygon
+  class="left"
+  points="
+  240,380
+  500,510
+  500,760
+  240,630"/>
+
+ <!-- front right wall -->
+
+ <polygon
+  class="right"
+  points="
+  760,380
+  500,510
+  500,760
+  760,630"/>
+
+</g>
+
+<!-- =====================================
+     INTERIOR BOUNDS
+===================================== -->
+
+<rect
+ id="interior-bounds"
+ x="280"
+ y="260"
+ width="440"
+ height="500"
+ fill="none"
+ stroke="none"/>
+
+ <rect
+ id="prop-bounds"
+ x="200"
+ y="240"
+ width="600"
+ height="560"
+ fill="none"
+ stroke="none"/>
+
+<!-- =====================================
+     ANCHORS
+===================================== -->
+
+<circle
+ id="anchor-on"
+ cx="500"
+ cy="380"
+ r="4"
+ fill="none"/>
+
+<circle
+ id="anchor-in"
+ cx="500"
+ cy="650"
+ r="4"
+ fill="none"/>
+
+<circle
+ id="anchor-centre"
+ cx="500"
+ cy="510"
+ r="4"
+ fill="none"/>
+
+</svg>

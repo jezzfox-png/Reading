@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width,
+             initial-scale=1.0,
+             viewport-fit=cover">
+
+<title>Reading Game</title>
+
+<link
+    rel="stylesheet"
+    href="styles.css">
+
+</head>
+
+<body>
+
+<!-- START -->
+
+<div id="startScreen">
+
+    <div id="startFinger">
+        👇
+    </div>
+
+    <button id="goButton">
+        🐶
+    </button>
+
+</div>
+
+<!-- REWARD -->
+
+<div
+    id="rewardScreen"
+    class="hidden">
+
+    <button id="rewardDog">
+        🐶
+    </button>
+
+    <div id="rewardMedal">
+        🥉
+    </div>
+
+</div>
+
+<!-- GAME -->
+
+<div
+    id="gameScreen"
+    class="hidden">
+
+    <div id="sentence">
+        Loading...
+    </div>
+
+    <div id="choices">
+    </div>
+
+    <div id="stars">
+    </div>
+
+</div>
+
+<!-- FEEDBACK -->
+
+<div
+    id="feedbackModal"
+    class="hidden">
+
+    <div id="feedbackText">
+    </div>
+
+</div>
+
+<script src="sceneRenderer.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

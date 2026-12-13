@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+ viewBox="0 0 1000 1000">
+
+<style>
+
+:root {
+ --hat-main:#222;
+ --hat-highlight:#444;
+ --outline:#111;
+}
+
+.hat-main {
+ fill:var(--hat-main);
+ stroke:var(--outline);
+ stroke-width:8;
+}
+
+.hat-highlight {
+ fill:var(--hat-highlight);
+ stroke:var(--outline);
+ stroke-width:8;
+}
+
+.band {
+ fill:var(--colour-main);
+ stroke:var(--outline);
+ stroke-width:4;
+}
+
+.rim {
+ fill:#333;
+ stroke:var(--outline);
+ stroke-width:6;
+}
+
+</style>
+
+<!-- =====================================
+ CLOSED (ON)
+===================================== -->
+
+<g id="closed">
+
+ <!-- highlighted brim -->
+
+ <ellipse
+ class="hat-highlight"
+ cx="500"
+ cy="730"
+ rx="440"
+ ry="85"/>
+
+ <ellipse
+ fill="none"
+ stroke="#111"
+ stroke-width="8"
+ cx="500"
+ cy="730"
+ rx="440"
+ ry="85"/>
+
+ <!-- crown -->
+
+ <path
+ class="hat-main"
+ d="
+ M240 450
+ L240 660
+ Q500 810 760 660
+ L760 450
+ Z"/>
+
+ <!-- platform -->
+
+ <ellipse
+ class="hat-highlight"
+ cx="500"
+ cy="450"
+ rx="260"
+ ry="70"/>
+
+ <!-- ribbon -->
+ <!-- top and bottom follow same curvature -->
+
+ <path
+ class="band"
+ d="
+ M245 560
+ C350 590 650 590 755 560
+ L755 620
+ C650 650 350 650 245 620
+ Z"/>
+
+</g>
+
+<!-- =====================================
+ OPEN BACK (IN)
+===================================== -->
+
+<g id="open-back">
+
+ <!-- crown base -->
+
+ <ellipse
+ class="hat-main"
+ cx="500"
+ cy="730"
+ rx="260"
+ ry="70"/>
+
+ <!-- rear wall -->
+
+ <path
+ class="hat-main"
+ d="
+ M240 450
+ Q500 330 760 450
+ L760 730
+ L240 730
+ Z"/>
+
+ <!-- rear brim -->
+ <!-- moved slightly upward so cylinder no longer
+      appears to punch through it -->
+
+ <ellipse
+ class="hat-main"
+ cx="500"
+ cy="435"
+ rx="440"
+ ry="85"/>
+
+ <!-- rear rim -->
+
+ <ellipse
+ class="rim"
+ cx="500"
+ cy="450"
+ rx="260"
+ ry="70"/>
+
+ <!-- rear ribbon -->
+ <!-- top and bottom edges follow same curvature -->
+
+ <path
+ class="band"
+ d="
+ M245 610
+ C350 580 650 580 755 610
+ L755 670
+ C650 640 350 640 245 670
+ Z"/>
+
+</g>
+
+<!-- =====================================
+ OPEN FRONT (IN)
+===================================== -->
+
+<g id="open-front">
+
+ <!-- front wall -->
+
+ <path
+ class="hat-main"
+ d="
+ M240 450
+ Q500 570 760 450
+ L760 730
+ L240 730
+ Z"/>
+
+ <!-- front ribbon -->
+
+ <path
+ class="band"
+ d="
+ M245 610
+ C350 640 650 640 755 610
+ L755 670
+ C650 700 350 700 245 670
+ Z"/>
+
+ <!-- front rim -->
+
+ <path
+ d="
+ M240 450
+ A260 70 0 0 0 760 450
+ "
+ fill="none"
+ stroke="#111"
+ stroke-width="18"/>
+
+ <!-- front brim -->
+ <!-- moved up to match rear brim -->
+
+ <path
+ d="
+ M60 435
+ A440 85 0 0 0 940 435
+ "
+ fill="none"
+ stroke="#111"
+ stroke-width="20"/>
+
+</g>
+
+<!-- =====================================
+ INTERIOR BOUNDS
+===================================== -->
+
+<rect
+ id="interior-bounds"
+ x="300"
+ y="470"
+ width="400"
+ height="600"
+ fill="none"
+ stroke="none"/>
+
+ <rect
+ id="prop-bounds"
+ x="40"
+ y="320"
+ width="920"
+ height="520"
+ fill="none"
+ stroke="none"/>
+
+<!-- =====================================
+ ANCHORS
+===================================== -->
+
+<circle
+ id="anchor-on"
+ cx="500"
+ cy="450"
+ r="4"
+ fill="none"/>
+
+<circle
+ id="anchor-in"
+ cx="500"
+ cy="650"
+ r="4"
+ fill="none"/>
+
+<circle
+ id="anchor-centre"
+ cx="500"
+ cy="590"
+ r="4"
+ fill="none"/>
+
+</svg>

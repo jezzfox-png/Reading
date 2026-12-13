@@ -1,0 +1,354 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 1000 1000">
+
+<style>
+
+:root {
+    --outline: #222;
+}
+
+.colour-main{
+    fill:var(--colour-main);
+    stroke:var(--outline);
+    stroke-width:8;
+}
+
+.colour-light{
+    fill:var(--colour-light);
+    stroke:var(--outline);
+    stroke-width:8;
+}
+
+.white{
+    fill:white;
+    stroke:var(--outline);
+    stroke-width:6;
+}
+
+.black{
+    fill:#222;
+}
+
+.pink{
+    fill:#ff9eb5;
+}
+
+.gold{
+    fill:#f4cf4c;
+    stroke:var(--outline);
+    stroke-width:4;
+}
+
+.anchor{
+    opacity:.0;
+}
+
+</style>
+
+<!-- Tail -->
+
+<path
+    class="colour-light"
+    d="
+    M760 560
+
+    C900 460 920 250 780 90
+
+    C760 170 740 290 690 430
+
+    C670 490 690 540 760 560
+
+    Z"/>
+
+<!-- Rear Legs (behind body) -->
+
+<rect
+    class="colour-main"
+    x="305"
+    y="700"
+    width="55"
+    height="170"
+    rx="20"/>
+
+<rect
+    class="colour-main"
+    x="640"
+    y="700"
+    width="55"
+    height="170"
+    rx="20"/>
+
+<!-- Body -->
+
+<ellipse
+    class="colour-main"
+    cx="500"
+    cy="610"
+    rx="240"
+    ry="210"/>
+
+<!-- Chest -->
+
+<path
+    class="white"
+    d="
+    M430 440
+
+    C370 560 380 760 460 860
+
+    C490 875 520 875 550 860
+
+    C620 760 630 560 570 440
+
+    Z"/>
+
+<!-- Head -->
+
+<ellipse
+    class="colour-main"
+    cx="500"
+    cy="300"
+    rx="200"
+    ry="170"/>
+
+<!-- Left Ear -->
+
+<path
+    class="colour-light"
+    d="
+    M370 170
+    L300 40
+    L450 145
+    Z"/>
+
+<!-- Right Ear -->
+
+<path
+    class="colour-light"
+    d="
+    M630 170
+    L700 40
+    L550 145
+    Z"/>
+
+<!-- Inner Ears -->
+
+<path
+    class="pink"
+    d="
+    M375 150
+    L335 75
+    L420 135
+    Z"/>
+
+<path
+    class="pink"
+    d="
+    M625 150
+    L665 75
+    L580 135
+    Z"/>
+
+<!-- Eyes -->
+
+<ellipse
+    class="white"
+    cx="430"
+    cy="270"
+    rx="55"
+    ry="35"/>
+
+<ellipse
+    class="white"
+    cx="570"
+    cy="270"
+    rx="55"
+    ry="35"/>
+
+<!-- Cat pupils -->
+
+<ellipse
+    class="black"
+    cx="430"
+    cy="270"
+    rx="10"
+    ry="28"/>
+
+<ellipse
+    class="black"
+    cx="570"
+    cy="270"
+    rx="10"
+    ry="28"/>
+
+<!-- Muzzle -->
+
+<ellipse
+    class="white"
+    cx="500"
+    cy="360"
+    rx="110"
+    ry="70"/>
+
+<!-- Nose -->
+
+<path
+    class="pink"
+    d="
+    M480 340
+    L520 340
+    L500 365
+    Z"/>
+
+<!-- Mouth -->
+
+<path
+    d="
+    M500 365
+    Q470 390 440 382"
+    stroke="#222"
+    stroke-width="6"
+    fill="none"/>
+
+<path
+    d="
+    M500 365
+    Q530 390 560 382"
+    stroke="#222"
+    stroke-width="6"
+    fill="none"/>
+
+<!-- Whiskers -->
+
+<line
+    x1="330"
+    y1="340"
+    x2="440"
+    y2="350"
+    stroke="#222"
+    stroke-width="4"/>
+
+<line
+    x1="330"
+    y1="380"
+    x2="440"
+    y2="370"
+    stroke="#222"
+    stroke-width="4"/>
+
+<line
+    x1="560"
+    y1="350"
+    x2="670"
+    y2="340"
+    stroke="#222"
+    stroke-width="4"/>
+
+<line
+    x1="560"
+    y1="370"
+    x2="670"
+    y2="380"
+    stroke="#222"
+    stroke-width="4"/>
+
+<!-- Collar -->
+
+<rect
+    class="colour-light"
+    x="420"
+    y="450"
+    width="160"
+    height="26"
+    rx="13"/>
+
+<!-- Tag -->
+
+<circle
+    class="gold"
+    cx="500"
+    cy="510"
+    r="28"/>
+
+<!-- Front Legs -->
+
+<rect
+    class="colour-main"
+    x="390"
+    y="720"
+    width="65"
+    height="150"
+    rx="20"/>
+
+<rect
+    class="colour-main"
+    x="545"
+    y="720"
+    width="65"
+    height="150"
+    rx="20"/>
+
+<!-- Paws -->
+
+<ellipse
+    class="white"
+    cx="422"
+    cy="885"
+    rx="35"
+    ry="16"/>
+
+<ellipse
+    class="white"
+    cx="577"
+    cy="885"
+    rx="35"
+    ry="16"/>
+
+<ellipse
+    class="white"
+    cx="327"
+    cy="885"
+    rx="28"
+    ry="14"/>
+
+<ellipse
+    class="white"
+    cx="672"
+    cy="885"
+    rx="28"
+    ry="14"/>
+
+    <rect
+    id="subject-bounds"
+    x="250"
+    y="40"
+    width="500"
+    height="845"
+    fill="none"
+    stroke="none" />
+
+<!-- Anchors -->
+
+<circle
+    id="anchor-feet"
+    class="anchor"
+    cx="500"
+    cy="900"
+    r="12"/>
+
+<circle
+    id="anchor-centre"
+    class="anchor"
+    cx="500"
+    cy="610"
+    r="10"/>
+
+<circle
+    id="anchor-head"
+    class="anchor"
+    cx="500"
+    cy="200"
+    r="10"/>
+
+</svg>
